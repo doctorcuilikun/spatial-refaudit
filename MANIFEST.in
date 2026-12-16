@@ -1,0 +1,17 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CITATION.cff
+recursive-include docs *.md
+recursive-include docs *.csv
+recursive-include refaudit *.csv
+include demo.py
+recursive-include tests *.py
+
+# inputs the README reproduction commands need after a source install
+include results/markers_st1c.csv
+include results/xenium_477_panel.txt
+include results/kanemaru_conduction_ablation_FFPE.csv
+include results/method_validity_conformal.csv
+include results/refaudit_san.csv
+include data/processed/pseudobulk.npz

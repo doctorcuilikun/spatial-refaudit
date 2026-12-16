@@ -1,0 +1,8 @@
+condition,dropped,absorbed_by
+drop_SAN_P_cell,SAN_P_cell,NC2_glial_NGF+:0.298;FB6:0.157;aCM4:0.115
+drop_NC1_glial,NC1_glial,NC2_glial_NGF+:0.248;aCM4:0.126;SAN_P_cell:0.104
+drop_NC2_glial_NGF+,NC2_glial_NGF+,FB6:0.468;CD8+T_cytox:0.140;LYVE1+IGF1+MP:0.127
+drop_all_rare,NC1_glial,FB6:0.361;aCM4:0.126;LYVE1+IGF1+MP:0.099
+drop_all_rare,NC2_glial_NGF+,FB6:0.528;CD8+T_cytox:0.137;LYVE1+IGF1+MP:0.127
+drop_all_rare,SAN_P_cell,FB6:0.449;aCM4:0.115;LYVE1+IGF1+MP:0.096
+drop_aCM4,aCM4,NC2_glial_NGF+:0.162;SAN_P_cell:0.113;EC10_CMC-like:0.106

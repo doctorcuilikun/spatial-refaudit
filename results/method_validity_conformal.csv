@@ -1,0 +1,5 @@
+n_cal,k_exact,coverage_interpolated,coverage_exact,delta_pp,theoretical_mean_exact
+40,37,0.8813,0.9035,2.222,0.0976
+100,91,0.893,0.9017,0.87,0.099
+342,309,0.8963,0.8999,0.36,0.0991
+612,552,0.8992,0.9009,0.167,0.0995

@@ -1,0 +1,25 @@
+candidate,n_markers,n_in_reference,n_on_panel,n_rows_in_reference,coverage,separability,best_type,representable,reason
+B_cell,5,5,,1,0.0,0.10912973868582587,B_plasma,False,markers not expressed above threshold; best type not separated from runner-up
+Plasma,4,4,,1,0.5,0.9737410373036973,B_plasma,False,best type not separated from runner-up
+T_cell,5,5,,0,0.2,1.0145935358193314,B,False,population has no row in the reference (proxy ratio reported)
+Epithelial,4,3,,0,0.6666666666666666,1.018659166088374,ILC,False,population has no row in the reference (proxy ratio reported)
+Mesothelial,5,4,,0,0.25,1.0300347097229419,ILC,False,population has no row in the reference (proxy ratio reported)
+Conduction,12,11,,1,0.7272727272727273,1.0419890619946326,SAN_P_cell,False,best type not separated from runner-up
+Monocyte,5,5,,0,0.8,1.0558490878585505,LYVE1+IGF1+MP,False,population has no row in the reference (proxy ratio reported)
+Neutrophil,5,5,,0,0.2,1.0926465595111354,B,False,population has no row in the reference (proxy ratio reported)
+Lymphoid,5,5,,0,0.2,1.232923507813504,B,False,population has no row in the reference (proxy ratio reported)
+Neuronal,6,6,,1,0.6666666666666666,1.3374584317964984,NC1_glial,False,best type not separated from runner-up
+Pericyte,6,6,,2,1.0,1.7176384841392633,PC2_atria|PC3_str,False,best type not separated from runner-up
+SmoothMuscle,5,4,,2,1.0,2.0406462152303155,SMC1_basic|SMC2_art,True,representable
+Glial,10,10,,2,0.8,2.2994598160440387,NC1_glial|NC2_glial_NGF+,True,representable
+Macrophage_SPP1hi,5,5,,4,0.8,2.5029128258197293,LYVE1+IGF1+MP|LYVE1+MP_cycling|LYVE1+TIMD4+MP...,True,representable
+Schwann/NeuralCrest,5,5,,2,1.0,3.0318928369737423,NC1_glial|NC2_glial_NGF+,True,representable
+Adipocyte,5,4,,2,1.0,3.2170155281169976,Adip1|Adip2,True,representable
+Cardiomyocyte,6,6,,4,1.0,3.9767592200399213,aCM1|aCM2|aCM3...,True,representable
+Mast,4,3,,1,0.6666666666666666,4.129081462169438,Mast,True,representable
+Macrophage,5,5,,4,1.0,4.243943610160205,LYVE1+IGF1+MP|LYVE1+MP_cycling|LYVE1+TIMD4+MP...,True,representable
+Macrophage_LYVEhi,4,4,,4,1.0,4.512896636033411,LYVE1+IGF1+MP|LYVE1+MP_cycling|LYVE1+TIMD4+MP...,True,representable
+Fibroblast_activated,5,5,,6,0.8,4.623510291131986,FB1|FB2|FB3...,True,representable
+Fibroblast,5,5,,6,1.0,5.367083528485333,FB1|FB2|FB3...,True,representable
+Endothelial_capillary,5,5,,9,0.6,6.920116006237568,EC10_CMC-like|EC1_cap|EC2_cap...,True,representable
+Endothelial_arterial,4,4,,9,0.75,8.952825485145144,EC10_CMC-like|EC1_cap|EC2_cap...,True,representable

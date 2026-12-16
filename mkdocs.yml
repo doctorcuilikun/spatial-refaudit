@@ -1,0 +1,16 @@
+site_name: refaudit
+site_description: A-priori audit of reference representability for spatial deconvolution
+theme:
+  name: material
+  palette:
+    primary: teal
+nav:
+  - Home: index.md
+  - Thresholds: thresholds.md
+  - Validation: validation.md
+  - API: api.md
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true

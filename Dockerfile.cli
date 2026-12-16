@@ -1,0 +1,23 @@
+# Minimal CLI image (no scanpy / no archive data): ~200 MB.
+#
+#   docker build -f Dockerfile.cli -t refaudit:1.1.0 .
+#   docker run --rm refaudit:1.1.0 --demo-removal
+#
+# For the full archive image (validate_results + smoke test) use the Dockerfile
+# at the archive root instead.
+FROM python:3.11-slim
+
+LABEL org.opencontainers.image.title="refaudit" \
+      org.opencontainers.image.description="A-priori reference audit for spatial deconvolution" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.version="1.1.0"
+
+WORKDIR /app
+COPY . /app
+RUN pip install --no-cache-dir . && \
+    useradd --create-home --uid 10001 appuser && \
+    chown -R appuser:appuser /app
+
+USER appuser
+ENTRYPOINT ["refaudit"]
+CMD ["--demo-removal"]

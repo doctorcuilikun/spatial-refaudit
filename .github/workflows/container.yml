@@ -1,0 +1,94 @@
+name: container
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+# Least privilege: jobs that only read the tree; the release job adds
+# `id-token: write` for PyPI trusted publishing.
+permissions:
+  contents: read
+
+
+defaults:
+  run:
+    # GitHub's default bash has no pipefail, so `cmd | head` in the
+    # image jobs finished green even when the CLI exited non-zero.
+    shell: bash -e -o pipefail {0}
+
+jobs:
+  # ------------------------------------------------------------------
+  # Unit tests run against the source tree (no container needed) so a
+  # broken import or a changed threshold table fails fast and cheaply.
+  # The test suite is shipped inside the package but was never wired into
+  # CI, which meant it could silently rot.
+  # ------------------------------------------------------------------
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "${{ matrix.python }}"
+      - name: Docs build (mkdocs)
+        if: matrix.python == '3.11'
+        run: python -m mkdocs build -f mkdocs.yml -d site
+      - name: Install package with test extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev]"
+      - name: Run test suite
+        run: python -m pytest tests -q
+
+  # ------------------------------------------------------------------
+  # Minimal CLI image: no scanpy, no archive data (~200 MB).
+  # ------------------------------------------------------------------
+  cli-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Build minimal CLI image
+        run: docker build -f Dockerfile.cli -t refaudit:ci .
+      - name: Version and threshold table
+        run: |
+          docker run --rm refaudit:ci --version
+          docker run --rm refaudit:ci --thresholds | head -20
+      - name: Self-contained removal demo
+        run: docker run --rm refaudit:ci --demo-removal | head -20
+
+  # ------------------------------------------------------------------
+  # Full reproducibility image built from the archive root: installs the
+  # locked conda environment and runs the verification chain *inside the
+  # container*, which is the claim the manuscript makes.
+  # Only runs when the archive payload is present in the checkout (i.e. in
+  # the deposited-archive repository, not in the standalone package repo).
+  # ------------------------------------------------------------------
+  archive-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Detect archive layout
+        id: layout
+        run: |
+          if [ -f environment.yml ] && [ -f Makefile ] && [ -f Dockerfile ] && [ -d results ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build full reproducibility image
+        if: steps.layout.outputs.present == 'true'
+        run: docker build -t cardiac-st-deconv:ci .
+      - name: Run the verification chain inside the container
+        if: steps.layout.outputs.present == 'true'
+        run: docker run --rm cardiac-st-deconv:ci
+      - name: Report skipped layout
+        if: steps.layout.outputs.present != 'true'
+        run: echo "Archive layout not present in this checkout; skipping full-image job."

@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+site/
+results/*
+data/*
+refaudit.csv
+refaudit_example.csv
+
+# Repository inputs referenced by the documented reproduction commands. The bare
+# `results/` and `data/` patterns hid them from a clone, so those commands failed after a
+# fresh checkout (found 2026-12-14). git cannot re-include a file under an excluded
+# directory, hence the `/*` form with explicit negations.
+!/data/processed/
+/data/processed/*
+!/data/processed/pseudobulk.npz
+!/results/kanemaru_conduction_ablation_FFPE.csv
+!/results/markers_st1c.csv
+!/results/method_validity_conformal.csv
+!/results/xenium_477_panel.txt
+# cited as evidence by README (Real atlas) and docs/validation.md; without this negation a
+# fresh clone loses a file the published documentation points at.
+!/results/refaudit_san.csv
+# editor/backup artefacts must never be published
+*.bak
+*~
