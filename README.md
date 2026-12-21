@@ -90,7 +90,7 @@ the subsequent failure silent.
 ### Test suite and reproducible environment
 
 The CI workflow (`.github/workflows/container.yml`) runs the unit tests on
-Python 3.9, 3.11 and 3.12, builds the documentation with mkdocs, and builds the
+Python 3.10–3.13, builds the documentation with mkdocs, and builds the
 minimal CLI image, exercising its command modes. All 20 unit tests pass locally
 (Python 3.11 and 3.13).
 
@@ -110,8 +110,9 @@ docker run --rm refaudit:1.1.0 --demo-removal
 apptainer build refaudit_1.1.0.sif docker-daemon://refaudit:1.1.0
 ```
 
-The image that installs the pinned analysis stack and runs the verification
-chain is defined at the root of the deposited archive, not in this repository.
+The pinned analysis stack used for the full analysis is recorded in `environment.yml`
+and `environment.lock.yml` in the deposited archive; this repository ships only the
+minimal CLI image.
 
 `docs/` is published with mkdocs (`python -m mkdocs build -f mkdocs.yml -d site`, also
 run in CI); `python scripts/build_docs.py` renders the same pages into `site/` with
@@ -201,8 +202,8 @@ refaudit --ref data/processed/pseudobulk.npz --markers results/markers_st1c.csv 
 The manuscript quotes separability values from these tables (for example
 `Macrophage_LYVEhi 2.88`); they belong to the archived run configuration above, and the
 archived `--thresholds` record documents the defaults in force at that time.
-The deposited archive automates these three commands as `make tables`
-(`code/reproduce_tables.py`), which also compares every regenerated cell against the
+The deposited archive provides these three commands as `code/reproduce_tables.py`
+(`python code/reproduce_tables.py`), which also compares every regenerated cell against the
 shipped copies and exits non-zero on any difference.
 
 ## Caveats
