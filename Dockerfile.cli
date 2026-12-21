@@ -3,8 +3,8 @@
 #   docker build -f Dockerfile.cli -t refaudit:1.1.0 .
 #   docker run --rm refaudit:1.1.0 --demo-removal
 #
-# For the full archive image (validate_results + smoke test) use the Dockerfile
-# at the archive root instead.
+# The full analysis environment is defined in the accompanying archive
+# (environment.yml).
 FROM python:3.11-slim
 
 LABEL org.opencontainers.image.title="refaudit" \

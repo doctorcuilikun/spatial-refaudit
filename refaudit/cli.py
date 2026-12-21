@@ -116,7 +116,7 @@ def run_removal_demo(seed: int = 0, n_spots: int = 400) -> str:
         "",
         "This demo shows the mechanism, not an effect size. Reported aggregate values:",
         empirical,
-        "Re-derived by validate_results.py.",
+        "Re-derived from the deposited primary tables.",
     ]
     return "\n".join(lines)
 
