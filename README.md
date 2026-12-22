@@ -7,9 +7,8 @@
 > **Install**: `pip install ./refaudit`（在本归档或仓库根目录运行）。截至本版本尚未发布到 PyPI：`refaudit` 名称已被无关包占用，若日后发布将使用 `spatial-refaudit`；import 名与命令行均为 `refaudit`。
 >
 > The CI workflow itself is committed at `.github/workflows/container.yml`
-> (three jobs: unit tests, minimal CLI image build, and — in the deposited
-> archive repository, where the payload is present — a full reproducibility
-> image that runs the verification chain inside the container).
+> (two jobs: unit tests on Python 3.10–3.13 with the documentation build, and the
+> minimal CLI image build).
 
 **Ask, before you fit anything: does this reference contain the population at all?**
 
