@@ -30,7 +30,7 @@ A baseline copy is also checked, so a probe cannot appear to fire merely because
 """
 import io, os, re, sys, csv, glob, math, json, shutil, argparse, subprocess, tempfile
 
-REPO = os.environ.get("GB_REPO_DIR") or r"E:/Qorder/deliverables/refaudit_repo_20261213"
+REPO = os.environ.get("GB_REPO_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEPOSIT = os.environ.get("DOC_REPOS_DEPOSIT") or ""
 UNVERIF_MAX = 0.45
 DOCS = ["README.md", "docs/index.md", "docs/thresholds.md", "docs/validation.md", "docs/api.md",

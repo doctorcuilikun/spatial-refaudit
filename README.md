@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-> **Install**: `pip install ./refaudit`（在本归档或仓库根目录运行）。截至本版本尚未发布到 PyPI：`refaudit` 名称已被无关包占用，若日后发布将使用 `spatial-refaudit`；import 名与命令行均为 `refaudit`。
+> **Install**: `pip install .`（在本独立仓库根目录运行）。截至本版本尚未发布到 PyPI：`refaudit` 名称已被无关包占用，若日后发布将使用 `spatial-refaudit`；import 名与命令行均为 `refaudit`。
 >
 > The CI workflow itself is committed at `.github/workflows/container.yml`
 > (two jobs: unit tests on Python 3.10–3.13 with the documentation build, and the
@@ -26,8 +26,8 @@ you. This will.
 ## Install
 
 ```bash
-pip install -e ./refaudit            # numpy + pandas only
-pip install -e './refaudit[h5ad]'    # + anndata/h5py for .h5ad input
+pip install -e .            # numpy + pandas only
+pip install -e '.[h5ad]'    # + anndata/h5py for .h5ad input
 ```
 
 ## Use
@@ -126,7 +126,7 @@ results/xenium_477_panel.txt                      # targeted panel gene list
 data/external/heartcellatlas/visium-FFPE_SAN_lognormalised.h5ad
 ```
 
-and skips, with a `[skip]` line, whatever is absent:
+Missing shipped inputs are failures; missing external data are skipped with a `[skip]` line:
 
 1. **Legacy reproduction.** The interim marker-calibrated reference used in the
    manuscript gives **2.66×** maximum separability (`results/refaudit_legacy.json`,

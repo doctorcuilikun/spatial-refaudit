@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Smoke tests: python -m pytest refaudit/tests -q"""
+"""Smoke tests: python -m pytest -q"""
 import numpy as np
 import pandas as pd
 

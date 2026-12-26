@@ -10,7 +10,7 @@ results/xenium_477_panel.txt                      # targeted panel gene list
 data/external/heartcellatlas/visium-FFPE_SAN_lognormalised.h5ad
 ```
 
-Anything absent is skipped with a `[skip]` line. The outputs below are the shipped
+A missing shipped input is a failure; missing external data are skipped with a `[skip]` line. The outputs below are the shipped
 result files of the deposited analysis archive (`results/refaudit_*.csv`).
 
 ## 1. Legacy reproduction — 2.66×
